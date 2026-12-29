@@ -208,6 +208,7 @@ Kullanıcı "sabah evradında hâlâ birçok yerde (3 defa) vs. yazıyor" dedi.
   "(İhdâ 'aşere merraten)"; E'ûzu bi-kelimât meâli sonraki duanın meâliyle aynı;
   "تَاءِبُونَ" / "دَاءِمَةً" yazımı.
 - Durum: kullanıcı onayıyla push edildi (2026-12-30).
+- Kullanıcı yanıtıyla düzeltildi (yalnızca bu kitap): (Merrah), (Aşra marrât), (İhdâ 'aşrata merraten), E'ûzu bi-kelimât meâli, تَائِبُونَ, دَائِمَةً. Aynı düzeltmeler kullanıcı onayıyla Sabah Evrâdı'na da uygulandı; rafta Kasîde, Kalbî Kemâlât'tan önceye alındı.
 
 ## 🧰 Öğrenilen Dersler / Tekrarlanan Hatalar
 

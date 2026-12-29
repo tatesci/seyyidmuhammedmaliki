@@ -140,6 +140,11 @@ except FileNotFoundError:
     pass
 books.extend(sonradan)
 
+# Raf sırası (dizi sırası değişmez): Kasîde, Kalbî Kemâlât'tan önce gösterilir.
+for b in books:
+    if b['id'] in ('kaside', 'kalb'):
+        b['order'] = {'kaside': 3, 'kalb': 4}[b['id']]
+
 data = {'books': books}
 io.open('library.json', 'w', encoding='utf-8').write(
     json.dumps(data, ensure_ascii=False, separators=(',', ':')))
