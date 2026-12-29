@@ -225,6 +225,15 @@ Kullanıcı "sabah evradında hâlâ birçok yerde (3 defa) vs. yazıyor" dedi.
 - `pdf/kaside-i-burde-1.pdf` eklendi (Bürde 1. Bölüm; 2. Bölüm'ün PDF'i henüz yok).
 - Faz 12 push edildi: kullanıcı onayıyla (2026-12-30).
 
+### Faz 13 — Tesbihat PDF'i ve ad düzeltmesi (2026-12-30)
+
+- `pdf/namaz-tesbihatlari.pdf` eklendi.
+- Listedeki "Salâtü’t-Tâciyye" adı "Salâtü’t-Tâc" oldu (dosya adresi aynı).
+- PDF sırası: Kasîde-i Bürde, Kasîde-i Muhammediyye, Salâtü’t-Tâc.
+- `pdf/salatu-t-tibbiyye.pdf` eklendi.
+- "PDF Kitaplar" başlığı belirginleştirildi.
+- Faz 13 push edildi: kullanıcı onayıyla (2026-12-30).
+
 ## 🧰 Öğrenilen Dersler / Tekrarlanan Hatalar
 
 1. **Regex'i her zaman `re.IGNORECASE` yaz** — Faz 8'in kök nedeni buydu.

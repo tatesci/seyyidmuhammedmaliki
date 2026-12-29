@@ -56,6 +56,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .wrap{max-width:44rem;margin:0 auto;padding:0 1rem 5rem}
 .eyebrow{font-family:var(--ui);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;
          color:var(--ink-3);margin:1.6rem 0 .5rem;padding:0 .2rem}
+.eyebrow.big{font-size:1rem;font-weight:800;color:var(--ink);margin:2.2rem 0 .7rem}
 
 /* ---- kütüphane ---- */
 .libhero{max-width:44rem;margin:0 auto;padding:2rem 1.25rem 1rem;text-align:center}
@@ -272,7 +273,7 @@ function lib(){
        ${favs.map(([b,s]) => rowHtml(b,s,true)).join('')}</div>` : ''}
     <p class="eyebrow">Kitaplar</p>
     <div class="shelf">${shelfHtml()}</div>
-    <p class="eyebrow">PDF Kitaplar</p>
+    <p class="eyebrow big">PDF Kitaplar</p>
     <div class="shelf">${PDFS.map(pdfHtml).join('')}</div>
   </div>
   <p class="foot">Metinlerde asıllarına birebir sadık kalınmıştır.<br>
@@ -288,9 +289,11 @@ const PDFS = [
   ['sev','sevarikul-envar',69,'2,4 MB'],
   ['sabah','sabah-evradi',15,'8 MB'],
   ['ak','aksam-evradi',2,'1,9 MB'],
-  ['kaside','kaside-i-muhammediyye',2,'0,7 MB'],
   [{title:'Kasîde-i Bürde · 1. Bölüm: Rasûlüllâh ﷺ’e Olan Aşk', titleAr:'قَصِيدَةُ الْبُرْدَة', accent:'#8A6A2F'},'kaside-i-burde-1',2,'0,2 MB'],
-  [{title:'Salâtü’t-Tâciyye', titleAr:'الصَّلَاةُ التَّاجِيَّة', accent:'#2F6F6A'},'salatu-t-taciyye',2,'0,7 MB'],
+  ['kaside','kaside-i-muhammediyye',2,'0,7 MB'],
+  [{title:'Salâtü’t-Tâc', titleAr:'الصَّلَاةُ التَّاجِيَّة', accent:'#2F6F6A'},'salatu-t-taciyye',2,'0,7 MB'],
+  [{title:'Salâtü’t-Tıbbiyye', titleAr:'الصَّلَاةُ الطِّبِّيَّة', accent:'#9A4B36'},'salatu-t-tibbiyye',1,'1,1 MB'],
+  [{title:'Namaz Sonunda Yapılacak Tesbihatlar', titleAr:'تَسْبِيحَاتُ الصَّلَاة', accent:'#3F7D4E'},'namaz-tesbihatlari',1,'0,3 MB'],
   ['maliki-hayat','seyyid-muhammed-maliki-hayati',162,'1,7 MB']
 ];
 function pdfHtml([id,file,pages,size]){
