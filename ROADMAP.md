@@ -217,6 +217,14 @@ Kullanıcı "sabah evradında hâlâ birçok yerde (3 defa) vs. yazıyor" dedi.
 - `.vercelignore` eklendi: proje ve kaynak dosyaları artık siteden açılamaz.
 - Durum: kullanıcı onayıyla push edildi (2026-12-30).
 
+### Faz 12 — Sabah Evrâdı PDF'i yenilendi (2026-12-30)
+
+- `pdf/sabah-evradi.pdf` kullanıcının gönderdiği yeni dosyayla değiştirildi (15 sayfa, 8 MB).
+- Yeni PDF'te de "(N defa)" yazımları ve eski E'ûzu meâli var.
+- `pdf/salatu-t-taciyye.pdf` eklendi (yalnızca PDF, metin kitabı yok).
+- `pdf/kaside-i-burde-1.pdf` eklendi (Bürde 1. Bölüm; 2. Bölüm'ün PDF'i henüz yok).
+- Faz 12 push edildi: kullanıcı onayıyla (2026-12-30).
+
 ## 🧰 Öğrenilen Dersler / Tekrarlanan Hatalar
 
 1. **Regex'i her zaman `re.IGNORECASE` yaz** — Faz 8'in kök nedeni buydu.

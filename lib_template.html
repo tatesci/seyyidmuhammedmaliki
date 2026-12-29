@@ -283,16 +283,18 @@ function shelfHtml(){
   return BOOKS.map((b,i)=>[b,i]).sort((x,y)=>(x[0].order??x[1])-(y[0].order??y[1]))
               .map(([b,i])=>bkHtml(b,i)).join('');
 }
-// pdf/ klasöründeki dosyalar: [kitap id (ad ve renk), dosya, sayfa, boyut]
+// pdf/ klasöründeki dosyalar: [kitap id veya {title,titleAr,accent}, dosya, sayfa, boyut]
 const PDFS = [
   ['sev','sevarikul-envar',69,'2,4 MB'],
-  ['sabah','sabah-evradi',15,'10 MB'],
+  ['sabah','sabah-evradi',15,'8 MB'],
   ['ak','aksam-evradi',2,'1,9 MB'],
   ['kaside','kaside-i-muhammediyye',2,'0,7 MB'],
+  [{title:'Kasîde-i Bürde · 1. Bölüm: Rasûlüllâh ﷺ’e Olan Aşk', titleAr:'قَصِيدَةُ الْبُرْدَة', accent:'#8A6A2F'},'kaside-i-burde-1',2,'0,2 MB'],
+  [{title:'Salâtü’t-Tâciyye', titleAr:'الصَّلَاةُ التَّاجِيَّة', accent:'#2F6F6A'},'salatu-t-taciyye',2,'0,7 MB'],
   ['maliki-hayat','seyyid-muhammed-maliki-hayati',162,'1,7 MB']
 ];
 function pdfHtml([id,file,pages,size]){
-  const b = BOOKS.find(x => x.id===id);
+  const b = typeof id==='string' ? BOOKS.find(x => x.id===id) : id;
   return `<a class="bk" style="--bkc:${b.accent}" href="pdf/${file}.pdf" target="_blank" rel="noopener">
     <span class="spine"></span>
     <span class="t"><b>${esc(b.title)}</b><span class="n">PDF · ${pages} sayfa · ${size}</span></span>
