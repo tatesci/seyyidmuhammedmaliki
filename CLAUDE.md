@@ -2,8 +2,8 @@
 
 ## Proje Nedir
 
-6 kitaplık bir **dinî metin okuma web sitesi**: Şevâriku'l-Envâr, Sabah Evrâdı,
-Akşam Evrâdı, Kalbî Kemâlât Virdi, Kasîde-i Muhammediyye, Muhammed el-Mâlikî'nin
+7 kitaplık bir **dinî metin okuma web sitesi**: Şevâriku'l-Envâr, Sabah Evrâdı,
+Akşam Evrâdı, Yatsıdan Sonra Okunacak Evrad, Kalbî Kemâlât Virdi, Kasîde-i Muhammediyye, Muhammed el-Mâlikî'nin
 Hayatı-Eserleri-Tasavvufî Görüşleri (doktora tezi, düz metin). Tek sayfalık
 statik bir HTML/CSS/JavaScript uygulaması — backend yok, tüm veri tek bir
 `<script type="application/json">` içine gömülü.
@@ -50,6 +50,7 @@ yükleme YOK.
 | `app_data_v2.json` | Şevâriku'l-Envâr verisi. Blok anahtarları: `k` (rol) / `t` (metin). `sections[].blocks[]` yapısı. |
 | `four_data_v2.json` | Sabah/Akşam/Kalbî Kemâlât/Kasîde verisi. Kitap anahtarları: `Sabah`/`Ak`/`Kalb`/`Kaside`. Blok anahtarları: `role`/`text`, düz `blocks[]` listesi (bölümsüz). |
 | `thesis1_data.json` | Muhammed el-Mâlikî tezi — düz metin, TÜM bloklar `role:"turkish"` (Arapça/okunuş katmanı yok). |
+| `yatsi_data.json` | Yatsıdan Sonra Okunacak Evrad (`role`/`text`/`p`). `combine.py`'deki `APPENDED` ile dizinin SONUNA eklenir (kayıtlı favoriler kaymasın), raf sırası `order` alanıyla verilir. |
 | `lib_template.html` | Sitenin CSS + JavaScript'i. `__DATA__` yer tutucusu içerir. |
 | `combine.py` | Üç veri dosyasını birleştirip `library.json` üretir. |
 | `mklib.py` | `lib_template.html` + `library.json` → `lib.html` (Claude **Artifact** için — doctype/html/head/body YOK, Artifact yayınlama mekanizması otomatik sarar). |

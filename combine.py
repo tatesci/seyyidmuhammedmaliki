@@ -5,6 +5,8 @@ import json, io, os, re, unicodedata
 # ---- Şevâriku'l-Envâr (mevcut, Arapça yeniden dizilebilir metin) --------
 sev = json.load(io.open('app_data_v2.json', encoding='utf-8'))
 four = json.load(io.open('four_data_v2.json', encoding='utf-8'))
+# Yatsı evrâdı ayrı dosyada tutulur (four_data_v2.json ile aynı yapı).
+four['Yatsi'] = json.load(io.open('yatsi_data.json', encoding='utf-8'))
 
 # 4 kitap için bölüm tanımları: (baslangic_sayfa, baslik, altbaslik)
 SECTIONS = {
@@ -14,6 +16,8 @@ SECTIONS = {
               (14, 'Salâtü’l-Azîmiyye', 'İmam Ahmed bin İdrîs'),
               (15, 'Bağışlama Duası', '')],
     'Ak': [(1, '', '')],  # başlık/alt başlık kullanıcı isteğiyle kaldırıldı (bkz. heroSub)
+    'Yatsi': [(1, 'Yatsı Virdi', ''),
+              (2, 'Salâtü’l-Azîmiyye', 'İmam Ahmed bin İdrîs')],
     'Kalb': [(1, 'Günlük Tesbihat Virdi', 'Kalbî Kemâlât')],
     'Kaside': [(1, 'Kasîde-i Muhammediyye', '')],  # 'İmam Bûsîrî' hero'daki sub ile tekrar ediyordu, kullanıcı isteğiyle kaldırıldı
 }
@@ -23,12 +27,18 @@ META = {
                    sub='Sabah namazından sonra okunan evrâd'),
     'Ak':     dict(titleAr='وِرْدُ الْمَسَاء', accent='#4A5F8A',
                    sub='Akşam namazından sonra okunan evrâd'),
+    'Yatsi':  dict(titleAr='وِرْدُ الْعِشَاء', accent='#6A5296',
+                   sub='Yatsı namazından sonra okunan evrâd'),
     'Kalb':   dict(titleAr='وِرْدُ الْكَمَالَات', accent='#5C7A4A',
                    sub='Günlük tesbihat ve zikir'),
     'Kaside': dict(titleAr='الْقَصِيدَةُ الْمُحَمَّدِيَّة', accent='#8C4A63',
                    sub='İmam Bûsîrî’nin methiyesi'),
 }
 ORDER = ['Sabah', 'Ak', 'Kalb', 'Kaside']
+# Yeni kitaplar listenin SONUNA eklenir: "Seçtikleriniz" ve "Kaldığınız yer"
+# kullanıcının tarayıcısında kitap sıra numarasıyla saklandığından araya
+# kitap eklemek o kayıtları kaydırır. Raf sırası 'order' alanıyla verilir.
+APPENDED = {'Yatsi': 2.5}  # Akşam (2) ile Kalbî Kemâlât (3) arası
 
 DROP = re.compile(r'^(Sabah Evrâdı|Akşam Evrâdı|Kalbî Kemâlât Virdi|'
                   r'Kasîde[‐-]i Muhammediyye)$')
@@ -83,7 +93,8 @@ books.append({
 })
 
 # 2-5) diğer dört kitap
-for key in ORDER:
+sonradan = []
+for key in ORDER + list(APPENDED):
     src = four[key]
     m = META[key]
     defs = SECTIONS[key]
@@ -110,13 +121,14 @@ for key in ORDER:
         txt = ' '.join(b.get('t', '') for b in blocks)
         secs.append({'title': title, 'titleAr': '', 'sub': sub, 'blocks': blocks,
                      'search': norm_search(title + ' ' + sub + ' ' + txt)})
-    books.append({'id': key.lower(), 'title': src['title'], 'titleAr': m['titleAr'],
+    (sonradan if key in APPENDED else books).append({'id': key.lower(), 'title': src['title'], 'titleAr': m['titleAr'],
                   'sub': m['sub'], 'by': '', 'accent': m['accent'],
-                  'reflow': key in ('Sabah', 'Ak', 'Kaside', 'Kalb'), 'sections': secs,
+                  'reflow': key in ('Sabah', 'Ak', 'Kaside', 'Kalb', 'Yatsi'), 'sections': secs,
                   # Akşam Evrâdı: hero'daki "Akşam Evrâdı" (lat) tekrarı ve alt
                   # yazı, kullanıcı isteğiyle kaldırıldı (bölüm başlığıyla
                   # gereksiz tekrar oluşturuyordu). Diğer kitaplar etkilenmez.
-                  **({'heroSub': False} if key == 'Ak' else {})})
+                  **({'heroSub': False} if key == 'Ak' else {}),
+                  **({'order': APPENDED[key]} if key in APPENDED else {})})
 
 # 6) Muhammed el-Mâlikî hayatı/tez PDF'inden çıkarılan düz metin (taslak -
 #    okunuşlu/mealli evrâd yapısında DEĞİL, sade Türkçe akademik metin;
@@ -126,6 +138,7 @@ try:
     books.append(json.load(io.open('thesis1_data.json', encoding='utf-8')))
 except FileNotFoundError:
     pass
+books.extend(sonradan)
 
 data = {'books': books}
 io.open('library.json', 'w', encoding='utf-8').write(

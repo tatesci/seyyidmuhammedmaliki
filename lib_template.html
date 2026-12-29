@@ -270,10 +270,15 @@ function lib(){
     ${favs.length ? `<p class="eyebrow">Seçtikleriniz</p><div class="list">
        ${favs.map(([b,s]) => rowHtml(b,s,true)).join('')}</div>` : ''}
     <p class="eyebrow">Kitaplar</p>
-    <div class="shelf">${BOOKS.map(bkHtml).join('')}</div>
+    <div class="shelf">${shelfHtml()}</div>
   </div>
   <p class="foot">Metinlerde asıllarına birebir sadık kalınmıştır.<br>
      Yanlışlık görülmesi durumunda, düzeltilmesi için 0534 370 5858 nolu hat kullanıcısına bildiriniz. Rabbim rızasından ayırmasın.</p>`;
+}
+// Raf sırası: 'order' alanı olan kitap araya yerleşir; data-book yine dizi sırasıdır.
+function shelfHtml(){
+  return BOOKS.map((b,i)=>[b,i]).sort((x,y)=>(x[0].order??x[1])-(y[0].order??y[1]))
+              .map(([b,i])=>bkHtml(b,i)).join('');
 }
 function bkHtml(b,i){
   const n = b.sections.length;

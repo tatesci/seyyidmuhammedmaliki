@@ -198,6 +198,17 @@ Kullanıcı "sabah evradında hâlâ birçok yerde (3 defa) vs. yazıyor" dedi.
 
 ---
 
+### Faz 10 — 7. kitap: Yatsıdan Sonra Okunacak Evrad (2026-12-30)
+
+- Kaynak: kullanıcının Word dosyası + aynı klasördeki Canva PDF'i. Veri `yatsi_data.json`.
+- Word'de 3 Arapça satır eksik/yanlış kopyaydı (Lâ havle, 'Azzellâh, Lem yezel);
+  PDF ile uyumlu satırlar Sabah Evrâdı'ndan birebir alındı. Bismillâhillezî'nin
+  okunuş+meâli PDF'ten geldi.
+- **Kullanıcıya sorulan, henüz değiştirilmeyen noktalar:** "(Mira)", "(Aşra)",
+  "(İhdâ 'aşere merraten)"; E'ûzu bi-kelimât meâli sonraki duanın meâliyle aynı;
+  "تَاءِبُونَ" / "دَاءِمَةً" yazımı.
+- Durum: kullanıcı onayıyla push edildi (2026-12-30).
+
 ## 🧰 Öğrenilen Dersler / Tekrarlanan Hatalar
 
 1. **Regex'i her zaman `re.IGNORECASE` yaz** — Faz 8'in kök nedeni buydu.
