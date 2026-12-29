@@ -1,0 +1,8 @@
+# Yayina yalnizca index.html ve pdf/ cikar; kaynak ve proje dosyalari cikmaz.
+*.md
+*.json
+*.py
+*.bat
+*.txt
+lib.html
+lib_template.html

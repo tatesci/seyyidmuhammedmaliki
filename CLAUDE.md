@@ -51,6 +51,8 @@ yükleme YOK.
 | `four_data_v2.json` | Sabah/Akşam/Kalbî Kemâlât/Kasîde verisi. Kitap anahtarları: `Sabah`/`Ak`/`Kalb`/`Kaside`. Blok anahtarları: `role`/`text`, düz `blocks[]` listesi (bölümsüz). |
 | `thesis1_data.json` | Muhammed el-Mâlikî tezi — düz metin, TÜM bloklar `role:"turkish"` (Arapça/okunuş katmanı yok). |
 | `yatsi_data.json` | Yatsıdan Sonra Okunacak Evrad (`role`/`text`/`p`). `combine.py`'deki `APPENDED` ile dizinin SONUNA eklenir (kayıtlı favoriler kaymasın), raf sırası `order` alanıyla verilir. |
+| `pdf/` | İndirilebilir PDF'ler. Liste `lib_template.html` içindeki `PDFS` dizisinde. PDF'ler metin kitaplarından bağımsızdır, metin düzeltmeleri onlara yansımaz. |
+| `.vercelignore` | Yayına yalnızca `index.html` ve `pdf/` çıkar. Siteye yeni bir `.json`/`.txt` dosyası gerekirse burayı güncelle. |
 | `lib_template.html` | Sitenin CSS + JavaScript'i. `__DATA__` yer tutucusu içerir. |
 | `combine.py` | Üç veri dosyasını birleştirip `library.json` üretir. |
 | `mklib.py` | `lib_template.html` + `library.json` → `lib.html` (Claude **Artifact** için — doctype/html/head/body YOK, Artifact yayınlama mekanizması otomatik sarar). |

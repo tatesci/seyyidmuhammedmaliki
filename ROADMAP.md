@@ -210,6 +210,13 @@ Kullanıcı "sabah evradında hâlâ birçok yerde (3 defa) vs. yazıyor" dedi.
 - Durum: kullanıcı onayıyla push edildi (2026-12-30).
 - Kullanıcı yanıtıyla düzeltildi (yalnızca bu kitap): (Merrah), (Aşra marrât), (İhdâ 'aşrata merraten), E'ûzu bi-kelimât meâli, تَائِبُونَ, دَائِمَةً. Aynı düzeltmeler kullanıcı onayıyla Sabah Evrâdı'na da uygulandı; rafta Kasîde, Kalbî Kemâlât'tan önceye alındı.
 
+### Faz 11 — "PDF Kitaplar" bölümü (2026-12-30)
+
+- 5 PDF `pdf/` klasörüne kopyalandı, ana sayfada kitap rafının altında listelendi.
+- PDF'ler sitedeki son metin düzeltmelerini içermiyor (Sabah, Akşam, Şevârik'te "(N defa)" ve eski E'ûzu meâli duruyor).
+- `.vercelignore` eklendi: proje ve kaynak dosyaları artık siteden açılamaz.
+- Durum: kullanıcı onayıyla push edildi (2026-12-30).
+
 ## 🧰 Öğrenilen Dersler / Tekrarlanan Hatalar
 
 1. **Regex'i her zaman `re.IGNORECASE` yaz** — Faz 8'in kök nedeni buydu.
