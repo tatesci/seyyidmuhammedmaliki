@@ -233,6 +233,7 @@ Kullanıcı "sabah evradında hâlâ birçok yerde (3 defa) vs. yazıyor" dedi.
 - `pdf/salatu-t-tibbiyye.pdf` eklendi.
 - "PDF Kitaplar" başlığı belirginleştirildi.
 - Faz 13 push edildi: kullanıcı onayıyla (2026-12-30).
+- Başlık "PDF Kitaplar (indir/oku)" oldu; kullanıcı onayıyla push edildi (2026-12-30).
 
 ## 🧰 Öğrenilen Dersler / Tekrarlanan Hatalar
 
