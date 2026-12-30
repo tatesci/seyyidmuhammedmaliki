@@ -235,6 +235,13 @@ Kullanıcı "sabah evradında hâlâ birçok yerde (3 defa) vs. yazıyor" dedi.
 - Faz 13 push edildi: kullanıcı onayıyla (2026-12-30).
 - Başlık "PDF Kitaplar (indir/oku)" oldu; kullanıcı onayıyla push edildi (2026-12-30).
 
+### Faz 14 — Yatsı evrâdı PDF'i (2026-12-30)
+
+- `pdf/yatsi-evradi.pdf` eklendi, listede Akşam Evrâdı'nın altında.
+- PDF'te eski yazımlar var: (Mira), (Aşra), 'aşere/'aşrete ve E'ûzu'nun yanlış meâli.
+- Bürde başlığı "Rasûlullâh" oldu (liste ve PDF'in gömülü başlığı).
+- Faz 14 push edildi: kullanıcı onayıyla (2026-12-30).
+
 ## 🧰 Öğrenilen Dersler / Tekrarlanan Hatalar
 
 1. **Regex'i her zaman `re.IGNORECASE` yaz** — Faz 8'in kök nedeni buydu.
